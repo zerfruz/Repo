@@ -1,0 +1,316 @@
+/* ========================================
+   ROOT
+======================================== */
+
+
+/* ========================================
+   CUSTOM
+======================================== */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: var(--z-index-header);
+
+    display: flex;
+    align-items: center;
+    gap: 16px;
+
+    width: 100%;
+    padding: 12px 20px;
+
+    font-size: var(--font-size-md);
+    background: var(--primary-color);
+    border-bottom: 1px solid var(--border-color);
+
+    transition: background-color var(--transition-normal),
+        border-color var(--transition-normal);
+}
+
+.profile-logo {
+    display: block;
+    flex-shrink: 0;
+    width: 48px;
+    height: 48px;
+
+    object-fit: cover;
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-circle);
+
+    filter: invert(1) grayscale(100%) contrast(1.15) drop-shadow(0 0 5px var(--accent-soft));
+
+    transition: transform var(--transition-normal),
+        border-color var(--transition-normal),
+        filter var(--transition-normal);
+}
+
+.header-brand {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+
+    padding: 5px;
+    border-radius: var(--radius-medium);
+
+    font-family: var(--font-family);
+    font-size: var(--font-size-lg);
+
+    transition: transform var(--transition-normal),
+        filter var(--transition-normal);
+}
+
+.header-logo {
+    color: var(--text-color);
+    font-family: var(--family-serif);
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-extrabold);
+    letter-spacing: var(--letter-spacing-tight);
+    white-space: nowrap;
+
+    transition: color var(--transition-normal);
+}
+
+.header-nav {
+    display: flex;
+    align-items: center;
+    gap: 24px;
+}
+
+.header-nav a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+
+    padding: 8px 0;
+
+    color: var(--text-muted);
+    font-family: var(--font-georgia);
+    font-size: var(--font-size-xs);
+    text-decoration: none;
+
+    transition: color var(--transition-normal);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-left: auto;
+    padding: 4px;
+}
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+
+    width: 36px;
+    height: 36px;
+    padding: 0;
+
+    color: var(--text-muted);
+    background: var(--secondary-color);
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-circle);
+
+    cursor: pointer;
+
+    transition: color var(--transition-fast),
+        background-color var(--transition-fast),
+        border-color var(--transition-fast),
+        transform var(--transition-fast);
+}
+
+.profile-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 8px 12px;
+
+    color: var(--text-muted);
+    font-size: var(--font-size-xs);
+    font-weight: var(--font-weight-medium);
+
+    background: transparent;
+    border: 1px solid transparent;
+    border-radius: var(--radius-small);
+
+    cursor: pointer;
+
+    transition: color var(--transition-fast),
+        background-color var(--transition-fast),
+        border-color var(--transition-fast),
+        transform var(--transition-fast);
+}
+
+
+/* ========================================
+   HOVER
+======================================== */
+
+.profile-logo:hover {
+    transform: scale(1.08) rotate(-5deg);
+    border-color: var(--accent-color);
+
+    filter: invert(1) grayscale(100%) contrast(1.2) drop-shadow(0 0 8px var(--accent-color));
+}
+
+.header-brand:hover {
+    transform: translateY(-2px);
+    filter: drop-shadow(0 0 8px var(--accent-soft));
+}
+
+.header-brand:hover .header-logo,
+.header-nav a:hover {
+    color: var(--accent-color);
+}
+
+.theme-toggle:hover {
+    color: var(--accent-color);
+    background: var(--tertiary-color);
+    border-color: var(--accent-color);
+    transform: scale(1.08);
+}
+
+.profile-button:hover {
+    color: var(--accent-color);
+    background: var(--accent-soft);
+    border-color: var(--border-color);
+    transform: translateY(-2px);
+}
+
+
+/* ========================================
+   BEFORE
+======================================== */
+
+
+/* ========================================
+   AFTER
+======================================== */
+
+.header-nav a::after,
+.profile-button::after {
+    content: "";
+    position: absolute;
+    bottom: 3px;
+    left: 0;
+
+    width: 100%;
+    height: 2px;
+
+    background: var(--accent-color);
+    border-radius: var(--radius-pill);
+
+    transform: scaleX(0);
+    transform-origin: left;
+
+    transition: transform var(--transition-normal);
+}
+
+.header-nav a:hover::after,
+.header-nav a:focus-visible::after,
+.header-nav a.active::after,
+.profile-button:hover::after,
+.profile-button:focus-visible::after {
+    transform: scaleX(1);
+}
+
+
+/* ========================================
+   FOCUS
+======================================== */
+
+.header-nav a.active {
+    color: var(--accent-color);
+}
+
+.header-nav a:focus-visible,
+.profile-button:focus-visible,
+.theme-toggle:focus-visible {
+    outline: 2px solid var(--accent-color);
+    outline-offset: 4px;
+}
+
+.theme-toggle:active {
+    transform: scale(0.94);
+}
+
+.profile-button:active {
+    transform: scale(0.96);
+}
+
+:root[data-theme="light"] .profile-logo {
+    filter: grayscale(100%) contrast(1.1) drop-shadow(0 0 5px var(--accent-soft));
+}
+
+:root[data-theme="light"] .profile-logo:hover {
+    filter: grayscale(100%) contrast(1.2) drop-shadow(0 0 8px var(--accent-color));
+}
+
+
+/* ========================================
+   MEDIA
+======================================== */
+
+@media (max-width: 700px) {
+    header {
+        gap: 10px;
+        padding: 10px 14px;
+    }
+
+    .profile-logo {
+        width: 40px;
+        height: 40px;
+    }
+
+    .header-brand {
+        gap: 9px;
+    }
+
+    .header-nav {
+        gap: 14px;
+    }
+
+    .header-actions {
+        gap: 6px;
+    }
+}
+
+@media (max-width: 480px) {
+    header {
+        flex-wrap: wrap;
+    }
+
+    .header-nav {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+
+    .profile-logo,
+    .header-brand,
+    .header-logo,
+    .header-nav a,
+    .header-nav a::after,
+    .profile-button,
+    .profile-button::after,
+    .theme-toggle {
+        transition: none;
+    }
+
+    .profile-logo:hover,
+    .header-brand:hover,
+    .theme-toggle:hover,
+    .profile-button:hover {
+        transform: none;
+    }
+}

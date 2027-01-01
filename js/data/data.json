@@ -1,0 +1,30 @@
+{
+    "components": [
+        {
+            "id": "flexbox",
+            "title": "Flexbox",
+            "description": "Basic usage of CSS Flexbox.",
+            "category": "Layout",
+            "code": {
+                "html": "<div class=\"container\">\n    <div>One</div>\n    <div>Two</div>\n    <div>Three</div>\n</div>",
+                "css": ".container {\n    display: flex;\n    gap: 10px;\n}\n\n.container div {\n    flex: 1;\n    padding: 20px;\n    text-align: center;\n    background: #a394ff;\n    border-radius: 8px;\n}",
+                "javascript": ""
+            },
+            "created_at": "2027-01-01",
+            "updated_at": null
+        },
+        {
+            "id": "grid",
+            "title": "Grid Layout",
+            "description": "Basic usage of CSS Grid.",
+            "category": "Layout",
+            "code": {
+                "html": "<div class=\"grid\">\n    <div>One</div>\n    <div>Two</div>\n    <div>Three</div>\n</div>",
+                "css": ".grid {\n    display: grid;\n    grid-template-columns: repeat(3, 1fr);\n    gap: 10px;\n}\n\n.grid div {\n    padding: 20px;\n    text-align: center;\n    background: #a394ff;\n    border-radius: 8px;\n}",
+                "javascript": ""
+            },
+            "created_at": "2027-01-01",
+            "updated_at": null
+        }
+    ]
+}

@@ -1,0 +1,174 @@
+
+/* CODE PAGE */
+
+.code-page {
+    width: 100%;
+}
+
+/* TOOLBAR */
+
+.code-toolbar {
+    display: flex;
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.code-search,
+.code-category {
+    padding: 12px 16px;
+
+    color: var(--text-color);
+    background: var(--secondary-color);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-small);
+
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+}
+
+.code-search {
+    flex: 1;
+    min-width: 0;
+}
+
+.code-search:focus,
+.code-category:focus {
+    border-color: var(--accent-color);
+}
+
+/* CODE LIST */
+
+.code-list {
+    display: grid;
+    gap: 20px;
+}
+
+.code-item {
+    overflow: hidden;
+
+    background: var(--secondary-color);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-large);
+
+    box-shadow: var(--shadow-card);
+}
+
+/* ITEM HEADING */
+
+.code-item-heading {
+    padding: 20px;
+}
+
+.code-item-heading h3 {
+    margin: 8px 0;
+
+    font-size: 20px;
+    color: var(--text-color);
+}
+
+.code-item-heading span {
+    color: var(--accent-color);
+    font-size: var(--font-size-small);
+}
+
+.code-item-heading p {
+    margin: 0;
+
+    color: var(--text-muted);
+    font-size: var(--font-size-small);
+    line-height: 1.8;
+}
+
+/* CODE TABS */
+
+.code-tabs {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 10px 16px;
+
+    border-top: 1px solid var(--border-color);
+}
+
+.code-tabs button {
+    padding: 9px 12px;
+
+    color: var(--text-muted);
+    background: transparent;
+
+    border: none;
+    border-radius: var(--radius-small);
+
+    font-family: inherit;
+    font-size: 13px;
+
+    cursor: pointer;
+}
+
+.code-tabs button:hover {
+    color: var(--text-color);
+    background: var(--tretiary-color);
+}
+
+.code-tabs button.active {
+    color: var(--accent-color);
+    background: var(--accent-soft);
+}
+
+.code-tabs .code-copy {
+    margin-left: auto;
+
+    color: var(--accent-color);
+    background: var(--accent-soft);
+}
+
+/* SOURCE */
+
+.code-source {
+    min-height: 150px;
+
+    padding: 20px;
+
+    overflow: auto;
+
+    background: var(--editor-background);
+}
+
+.code-source pre {
+    margin: 0;
+
+    white-space: pre;
+
+    font-family: Consolas, monospace;
+    font-size: 13px;
+    line-height: 1.85;
+
+    color: var(--text-color);
+
+    tab-size: 4;
+}
+
+/* EMPTY STATE */
+
+.code-empty {
+    padding: 30px;
+
+    text-align: center;
+    color: var(--text-muted);
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 700px) {
+    .code-toolbar {
+        flex-direction: column;
+    }
+
+    .code-tabs {
+        flex-wrap: wrap;
+    }
+}

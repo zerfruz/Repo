@@ -1,0 +1,328 @@
+
+/* ========================================
+   ADD PAGE
+======================================== */
+
+.add-page {
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.add-page .page-heading {
+    margin-bottom: 32px;
+}
+
+.add-page .page-heading h2 {
+    margin-bottom: 8px;
+    color: var(--text-color);
+}
+
+.add-page .page-heading p {
+    color: var(--text-muted);
+    font-size: var(--font-size-small);
+}
+
+
+/* ========================================
+   FORM
+======================================== */
+
+.add-form {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+
+/* ========================================
+   FORM SECTION
+======================================== */
+
+.form-section {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+
+    padding: 24px;
+
+    background: var(--secondary-color);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-medium);
+
+    /* Important: allow Monaco widgets to overflow */
+    overflow: visible;
+}
+
+.form-section h3 {
+    margin: 0;
+
+    color: var(--text-color);
+    font-size: 17px;
+}
+
+
+/* ========================================
+   FORM GROUP
+======================================== */
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+
+    min-width: 0;
+}
+
+.form-group label {
+    color: var(--text-color);
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form-group input,
+.form-group textarea,
+.form-group select {
+    width: 100%;
+
+    padding: 12px 14px;
+
+    color: var(--text-color);
+    background: var(--editor-background);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-small);
+
+    font-family: inherit;
+    font-size: 13px;
+
+    outline: none;
+
+    transition: border-color 0.2s ease;
+}
+
+.form-group textarea {
+    resize: vertical;
+    min-height: 100px;
+
+    font-family: Consolas, monospace;
+    line-height: 1.7;
+}
+
+.form-group input:focus,
+.form-group textarea:focus,
+.form-group select:focus {
+    border-color: var(--accent-color);
+}
+
+.form-group input::placeholder,
+.form-group textarea::placeholder {
+    color: var(--text-muted);
+}
+
+
+/* ========================================
+   CATEGORY OPTIONS
+======================================== */
+
+.category-options {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.radio-option {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+
+    color: var(--text-muted);
+    font-size: 13px;
+
+    cursor: pointer;
+}
+
+.radio-option input {
+    accent-color: var(--accent-color);
+    cursor: pointer;
+}
+
+
+/* ========================================
+   HIDDEN
+======================================== */
+
+.form-group[hidden] {
+    display: none;
+}
+
+
+/* ========================================
+   FORM ACTIONS
+======================================== */
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+}
+
+.form-actions button {
+    padding: 12px 20px;
+
+    border: none;
+    border-radius: var(--radius-small);
+
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: 600;
+
+    cursor: pointer;
+
+    transition:
+        background 0.2s ease,
+        color 0.2s ease,
+        opacity 0.2s ease;
+}
+
+.reset-button {
+    color: var(--text-muted);
+    background: var(--secondary-color);
+
+    border: 1px solid var(--border-color) !important;
+}
+
+.reset-button:hover {
+    color: var(--text-color);
+    background: var(--tretiary-color);
+}
+
+.submit-button {
+    color: #fff;
+    background: var(--accent-color);
+}
+
+.submit-button:hover {
+    opacity: 0.85;
+}
+
+.submit-button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+
+/* ========================================
+   MONACO EDITOR
+======================================== */
+
+.code-editor {
+    position: relative;
+
+    width: 100%;
+    height: 300px;
+
+    min-width: 0;
+
+    /*
+       Do not use overflow: hidden here.
+       Monaco autocomplete and suggestion
+       widgets need space outside the editor.
+    */
+    overflow: visible;
+
+    background: var(--editor-background);
+
+    border: 1px solid var(--border-color);
+    border-radius: var(--radius-small);
+
+    transition: border-color 0.2s ease;
+}
+
+.code-editor:focus-within {
+    border-color: var(--accent-color);
+}
+
+
+/* Monaco internal editor */
+
+.code-editor .monaco-editor {
+    border-radius: var(--radius-small);
+}
+
+
+/* Editor background */
+
+.code-editor .monaco-editor-background,
+.code-editor .monaco-editor .margin {
+    border-radius: var(--radius-small);
+}
+
+
+/* ========================================
+   MONACO OVERFLOW WIDGETS
+======================================== */
+
+/*
+   Keep autocomplete, suggestions and hover
+   widgets above surrounding form elements.
+*/
+
+.monaco-editor .overflowingContentWidgets {
+    z-index: 1000 !important;
+}
+
+.monaco-editor .suggest-widget,
+.monaco-editor .monaco-hover,
+.monaco-editor .parameter-hints-widget {
+    z-index: 1001 !important;
+}
+
+
+/* ========================================
+   EDITOR SCROLLBAR
+======================================== */
+
+.code-editor .monaco-scrollable-element > .scrollbar > .slider {
+    border-radius: 10px;
+}
+
+
+/* ========================================
+   RESPONSIVE
+======================================== */
+
+@media (max-width: 700px) {
+
+    .code-editor {
+        height: 250px;
+    }
+
+}
+
+@media (max-width: 600px) {
+
+    .form-section {
+        padding: 18px;
+    }
+
+    .category-options {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+    }
+
+    .form-actions {
+        flex-direction: column-reverse;
+    }
+
+    .form-actions button {
+        width: 100%;
+    }
+
+}
